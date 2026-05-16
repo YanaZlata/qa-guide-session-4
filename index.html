@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q&A Сессия #4 — AI Маркетолог</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0d0d0d;
+      color: #e8e8e8;
+      line-height: 1.65;
+    }
+
+    /* ── HEADER ── */
+    .hero {
+      background: linear-gradient(135deg, #111 0%, #1a1a2e 60%, #16213e 100%);
+      border-bottom: 1px solid #2a2a4a;
+      padding: 60px 40px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(99,102,241,0.15);
+      border: 1px solid rgba(99,102,241,0.4);
+      color: #a5b4fc;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      color: #888;
+      font-size: 16px;
+      max-width: 520px;
+      margin: 0 auto 28px;
+      position: relative;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: #666;
+    }
+    .meta-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #6366f1;
+      flex-shrink: 0;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      margin-top: 56px;
+    }
+    .section-label:first-child { margin-top: 0; }
+    .section-label h2 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #555;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #222;
+    }
+
+    /* ── CASE CARD ── */
+    .case-card {
+      background: #141414;
+      border: 1px solid #222;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+    .case-card:hover { border-color: #333; }
+    .case-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .case-avatar {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+    .av-purple { background: rgba(99,102,241,0.15); color: #818cf8; }
+    .av-orange { background: rgba(251,146,60,0.15); color: #fb923c; }
+    .av-pink   { background: rgba(236,72,153,0.15);  color: #f472b6; }
+    .av-green  { background: rgba(52,211,153,0.15);  color: #34d399; }
+    .av-cyan   { background: rgba(34,211,238,0.15);  color: #22d3ee; }
+
+    .case-title h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .case-title p {
+      font-size: 13px;
+      color: #555;
+    }
+    .case-tag {
+      display: inline-block;
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.25);
+      color: #a5b4fc;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    /* ── ROWS ── */
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+
+    .block {
+      background: #1a1a1a;
+      border: 1px solid #252525;
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .block-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .block-title::before {
+      content: '';
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .block-title.red   { color: #ef4444; }
+    .block-title.green { color: #22c55e; }
+    .block-title.blue  { color: #60a5fa; }
+    .block-title.purple { color: #a78bfa; }
+    .block-title.amber { color: #f59e0b; }
+
+    .block ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .block ul li {
+      font-size: 13.5px;
+      color: #bbb;
+      padding-left: 14px;
+      position: relative;
+    }
+    .block ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: #444;
+      font-size: 11px;
+    }
+
+    /* ── QUOTE / INSIGHT ── */
+    .quote {
+      border-left: 3px solid #6366f1;
+      background: rgba(99,102,241,0.06);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-size: 14px;
+      color: #c4c4e8;
+      font-style: italic;
+    }
+
+    /* ── ARROW ── */
+    .arrow-row {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .arrow-icon {
+      text-align: center;
+      color: #444;
+      font-size: 18px;
+    }
+
+    /* ── CTA BLOCK ── */
+    .cta-block {
+      background: rgba(99,102,241,0.08);
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 14px;
+    }
+    .cta-block .block-title { color: #818cf8; }
+    .cta-block p {
+      font-size: 14px;
+      color: #c0c0e8;
+    }
+
+    /* ── INSIGHTS ── */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .insight-card {
+      background: #141414;
+      border: 1px solid #222;
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .insight-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #222;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .insight-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ddd;
+      margin-bottom: 6px;
+    }
+    .insight-card p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* ── NEXT LESSON ── */
+    .next-card {
+      background: linear-gradient(135deg, #141420 0%, #1a1a30 100%);
+      border: 1px solid #2a2a4a;
+      border-radius: 16px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .next-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: rgba(99,102,241,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .next-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .next-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .next-card ul li {
+      font-size: 13px;
+      color: #888;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .next-card ul li::before {
+      content: '→';
+      color: #6366f1;
+      font-size: 12px;
+    }
+
+    /* ── DIVIDER ── */
+    hr { border: none; border-top: 1px solid #1e1e1e; margin: 4px 0; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hero">
+  <div class="hero-badge">Q&A · Сессия 4 из 9</div>
+  <h1>Разбор офферов<br/><span>и маркетинговых стратегий</span></h1>
+  <p class="hero-sub">Участники показывают работы — получают конкретный разбор оффера, позиционирования и стратегии продвижения</p>
+  <div class="hero-meta">
+    <div class="meta-item"><div class="meta-dot"></div>5 разборов</div>
+    <div class="meta-item"><div class="meta-dot"></div>Оффер · Стратегия · Воронка</div>
+    <div class="meta-item"><div class="meta-dot"></div>AI Маркетолог</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ─────────────────────────────────── -->
+  <!-- РАЗБОРЫ УЧАСТНИКОВ -->
+  <!-- ─────────────────────────────────── -->
+  <div class="section-label"><h2>Разборы участников</h2></div>
+
+  <!-- ── РАХАТ ── -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-avatar av-purple">Р</div>
+      <div class="case-title">
+        <h3>Рахат</h3>
+        <p>Адвокат по уголовным делам · Казахстан</p>
+        <span class="case-tag">B2C · Услуги · Юриспруденция</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="block">
+        <div class="block-title red">Проблема с оффером</div>
+        <ul>
+          <li>Нельзя таргетировать людей, которые «прямо сейчас в тюрьме»</li>
+          <li>Оффер «экстренная защита 24x7» работает только на горячую аудиторию, которую не поймаешь в таргете</li>
+          <li>Широкая ниша «адвокат по всем делам» — нет фокуса</li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="block-title green">Решение</div>
+        <ul>
+          <li>Один оффер — одна аудитория: уголовные дела</li>
+          <li>Продукт доступности: адвокатская подписка $20–50/мес — «карманный адвокат»</li>
+          <li>Лид-магнит: бесплатный договор с адвокатом (права зафиксированы заранее)</li>
+          <li>Продаём превентивно, пока проблемы ещё нет</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-block">
+      <div class="block-title purple">Итоговый CTA</div>
+      <p>«Подпиши бесплатный договор с топовым адвокатом по уголовным делам» — и если готов, $50 и ты уже в списке клиентов</p>
+    </div>
+
+    <div class="block" style="margin-top:14px;">
+      <div class="block-title blue">Контент-стратегия</div>
+      <ul>
+        <li>Рилсы с громкими кейсами: «вытащил беременную из-под стражи за 2 часа»</li>
+        <li>Сторителлинг через конкретное дело → подписка как следующий шаг</li>
+        <li>Пример из практики: реклама «адвокат по наркотикам в Испании» — точечный кейс = поток клиентов</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── АРТЁМ ── -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-avatar av-orange">А</div>
+      <div class="case-title">
+        <h3>Артём</h3>
+        <p>Станки для оптических мастерских · Украина</p>
+        <span class="case-tag">B2B · Оборудование</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="block">
+        <div class="block-title red">Что было не так</div>
+        <ul>
+          <li>Оффер «восстановленное оборудование» — непонятно кому и зачем</li>
+          <li>«Гарантированное качество, надёжность» — ни о чём</li>
+          <li>Аудитория не понимала, что за станок и для кого</li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="block-title green">Правильный фокус</div>
+        <ul>
+          <li>B2B = деньги за деньги. Продай им деньги</li>
+          <li>«Начните зарабатывать +30% к выручке за счёт внедрения AI-калькулятора»</li>
+          <li>Не станок — а новое направление дохода (upsell клиентам зала/оптики)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arrow-row">
+      <div class="block" style="margin:0">
+        <div class="block-title red">Было</div>
+        <ul><li>«Купи станок»</li></ul>
+      </div>
+      <div class="arrow-icon">→</div>
+      <div class="block" style="margin:0">
+        <div class="block-title green">Стало</div>
+        <ul><li>«Получи прогноз доп. выручки от внедрения этой услуги»</li></ul>
+      </div>
+    </div>
+
+    <div class="quote">
+      Мы не продаём конечное решение сразу. Лендинг продаёт промежуточный шаг — консультацию с прогнозом выручки. Весь сайт работает ради одной кнопки.
+    </div>
+
+    <div class="block">
+      <div class="block-title blue">Второй канал трафика — AI аутрич</div>
+      <ul>
+        <li>Через Claude Agent найти все оптики/мастерские в регионе</li>
+        <li>Разбить по нишам, вытащить имена собственников, контакты</li>
+        <li>Отправить персонализированное приглашение на диагностику</li>
+        <li>Для B2B прямые приглашения эффективнее таргета</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── АЛИНА ── -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-avatar av-pink">А</div>
+      <div class="case-title">
+        <h3>Алина</h3>
+        <p>AI-трекер менструального цикла · Telegram-бот</p>
+        <span class="case-tag">B2C · SaaS · WellTech</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="block">
+        <div class="block-title red">Проблема</div>
+        <ul>
+          <li>Много похожих приложений — выделиться сложно</li>
+          <li>Оффер направлен только на женщин — узкий рынок</li>
+          <li>Нет чёткой уникальной функции</li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="block-title green">Сдвиг</div>
+        <ul>
+          <li>Переориентация на <strong>пары</strong> — новая аудитория</li>
+          <li>«AI-трекер её цикла, который говорит партнёру как взаимодействовать»</li>
+          <li>Покупают женщины для мужей или мужчины самостоятельно</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-block">
+      <div class="block-title purple">Новый оффер</div>
+      <p>«Первый AI-трекер её цикла, который говорит тебе — в какие дни и как с ней взаимодействовать, чтобы не ссориться»</p>
+    </div>
+
+    <div class="block" style="margin-top:14px;">
+      <div class="block-title amber">Принцип</div>
+      <ul>
+        <li>Успех любого SaaS — одна понятная и нужная фича</li>
+        <li>Одна фича, сделанная хорошо, лучше десяти средних</li>
+        <li>Зафиксируй уникальность — пара + цикл — и не размывай</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── АНТОН ── -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-avatar av-green">Ан</div>
+      <div class="case-title">
+        <h3>Антон</h3>
+        <p>AI-калькулятор питания для фитнес-залов · Украина</p>
+        <span class="case-tag">B2B · FitTech · SaaS</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="block">
+        <div class="block-title green">Что хорошо</div>
+        <ul>
+          <li>Есть реальный клиент — product-market fit подтверждён</li>
+          <li>Идея продавать залам подписку — рабочая схема</li>
+          <li>Конкретная ниша (фитнес) — не размыто</li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="block-title red">Что исправить</div>
+        <ul>
+          <li>«Превратите зал в премиум» — не цель клиента</li>
+          <li>Нужно: «Начните зарабатывать +30% к выручке»</li>
+          <li>Слишком много фич — убрать лишнее</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title blue">Рекомендации</div>
+      <ul>
+        <li>Одна фича: <strong>еда</strong> или <strong>тренировки</strong> — не обе сразу</li>
+        <li>Внедри AI-диетолога под бренд зала — продаёшь уникальное УТП зала, а не просто инструмент</li>
+        <li>Синхронизация тренера и клиента — перспективное направление</li>
+        <li>Позиционирование: «Нанять персонального диетолога в зал под вашим брендом»</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── РУСЛАН ── -->
+  <div class="case-card">
+    <div class="case-header">
+      <div class="case-avatar av-cyan">Р</div>
+      <div class="case-title">
+        <h3>Руслан Дьяченко</h3>
+        <p>Нейросоматика · Телесная терапия</p>
+        <span class="case-tag">Экспертные услуги · HealthTech</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="block">
+        <div class="block-title red">Что не работает</div>
+        <ul>
+          <li>Лонгрид/продающая статья — долго, сложно, нет гарантии результата</li>
+          <li>Термин «нейросоматика» — непонятен холодной аудитории</li>
+          <li>Воронки и автоматизация — пока рано (нет потока)</li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="block-title green">Простой путь</div>
+        <ul>
+          <li>Продавай платную диагностику $40 с гарантией возврата</li>
+          <li>Продаёшь через один сильный кейс — историю конкретного человека</li>
+          <li>Диагностика = следующий шаг после просмотра контента</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote">
+      Истинное решение проблемы находится за гранью осознанности человека. Он думает, что нужны массажи и тренировки — а на самом деле нужно изменить отношение к ситуации.
+    </div>
+
+    <div class="block">
+      <div class="block-title blue">Ключевой триггер продажи</div>
+      <ul>
+        <li>Нетрадиционная медицина = волшебная таблетка</li>
+        <li>Людям нужно: быстро, легко, новым способом</li>
+        <li>Главный аргумент: «Всё, что ты пробовала — не работало, потому что шло через голову»</li>
+      </ul>
+    </div>
+
+    <div class="block" style="margin-top:14px;">
+      <div class="block-title purple">Воронка — шаги</div>
+      <ul>
+        <li><strong>1.</strong> Один сильный кейс → VSL-ролик (используй транскрибацию + VSL-скрипт из скилла)</li>
+        <li><strong>2.</strong> Интерактивный элемент на сайте: «Что у тебя болит?» → персональный ответ</li>
+        <li><strong>3.</strong> Платная диагностика $40 (возврат денег если «не про тебя»)</li>
+        <li><strong>4.</strong> Продажа индивидуального сопровождения на диагностике</li>
+        <li><strong>Будущее:</strong> Вебинар «Исцеление в реальном времени» — демонстрация на живом человеке</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────── -->
+  <!-- КЛЮЧЕВЫЕ ИНСАЙТЫ -->
+  <!-- ─────────────────────────────────── -->
+  <div class="section-label" style="margin-top:64px;"><h2>Ключевые инсайты сессии</h2></div>
+
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="insight-num">01</div>
+      <h4>Один оффер — одна аудитория</h4>
+      <p>Маркетинговая стратегия строится вокруг одной ЦА и одного чёткого предложения. Без размытия.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">02</div>
+      <h4>B2B = деньги за деньги</h4>
+      <p>В B2B-офферах убираем всё про качество и надёжность. Показываем только конкретный прирост выручки.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">03</div>
+      <h4>Продавай промежуточный шаг</h4>
+      <p>Лендинг не обязан продавать конечный продукт. Часто правильнее продать консультацию, диагностику, прогноз.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">04</div>
+      <h4>Экстенсивный путь сначала</h4>
+      <p>Сначала научись продавать руками: найди человека с проблемой и деньгами, своди его с решением. Потом — воронки.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">05</div>
+      <h4>Одна фича — хорошо</h4>
+      <p>Успех SaaS-продукта — одна чёткая и нужная функция. Лучше одна глубокая, чем пять поверхностных.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">06</div>
+      <h4>Продай идею через кейс</h4>
+      <p>Нетрадиционные ниши продаются через конкретную историю. Клиент должен увидеть себя в герое кейса.</p>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────── -->
+  <!-- СЛЕДУЮЩАЯ СЕССИЯ -->
+  <!-- ─────────────────────────────────── -->
+  <div class="section-label" style="margin-top:64px;"><h2>Следующий урок</h2></div>
+
+  <div class="next-card">
+    <div class="next-icon">⚡</div>
+    <div>
+      <h3>Урок 5 — Лендинги-конвертеры</h3>
+      <ul>
+        <li>Интерактивные элементы в лендинге</li>
+        <li>Структура и оформление страниц</li>
+        <li>Вайб-кодинг: выйдете с готовым сайтом</li>
+        <li>Инструмент: Claude + Vercel</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- /container -->
+</body>
+</html>
